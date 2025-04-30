@@ -41,6 +41,16 @@ class HandlerClass:
 			sCommand.wait_complete()
 			sCommand.mode(saveMode)
 
+	def unloadSpindle(self,widget,data=None):
+		print ("unloadSpindle called")
+		if mdiOK():
+			saveMode = sStat.task_mode
+			sCommand.mode(linuxcnc.MODE_MDI)
+			sCommand.wait_complete()
+			sCommand.mdi("o<unloadSpindle> call")
+			sCommand.wait_complete(10)
+			sCommand.mode(saveMode)
+
 	def measureCurrentTool(self,widget,data=None):
 		print ("measureCurrentTool called")
 		if mdiOK():
@@ -67,6 +77,20 @@ class HandlerClass:
 			print(f"vacuum call wait result: {result}")
 			sCommand.mode(saveMode)
 			print("vacuumTable finished")
+
+	def surfaceTable(self,widget,data=None):
+		print("surfaceTable called poop")
+		if mdiOK():
+			saveMode = sStat.task_mode
+			saveCoordinates = sStat.g5x_index
+			print("Current coordinate system: ", saveCoordinates)
+			sCommand.mode(linuxcnc.MODE_MDI)
+			sCommand.wait_complete()
+			sCommand.mdi("o<surface> call")
+			result = sCommand.wait_complete(10 * 60)
+			print(f"surface call wait result: {result}")
+			sCommand.mode(saveMode)
+			print("surfaceTable finished")
 
 	def __init__(self, halcomp,builder,useropts):
 		'''

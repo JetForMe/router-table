@@ -190,12 +190,12 @@
 					</packing>
 				</child>
 				<child>
-					<object class="HAL_Button" id="vacuumTable">
-						<property name="label" translatable="yes">Vacuum Table</property>
+					<object class="HAL_Button" id="unloadSpindle">
+						<property name="label" translatable="yes">Unload Spindle</property>
 						<property name="visible">True</property>
 						<property name="can-focus">True</property>
 						<property name="receives-default">True</property>
-						<signal name="clicked" handler="vacuumTable" swapped="no"/>
+						<signal name="clicked" handler="unloadSpindle" swapped="no"/>
 					</object>
 					<packing>
 						<property name="expand">False</property>
@@ -211,7 +211,50 @@
 				<property name="position">5</property>
 			</packing>
 		</child>
-
+		
+		<!-- Misc -->
+		
+		<child>
+			<object class="GtkHBox" id="toolbar2">
+				<property name="name">ButtonBar</property>
+				<property name="visible">True</property>
+				<property name="can-focus">False</property>
+				<property name="spacing">10</property>
+				<child>
+					<object class="HAL_Button" id="vacuumTable">
+						<property name="label" translatable="yes">Vacuum Table</property>
+						<property name="visible">True</property>
+						<property name="can-focus">True</property>
+						<property name="receives-default">True</property>
+						<signal name="clicked" handler="vacuumTable" swapped="no"/>
+					</object>
+					<packing>
+						<property name="expand">False</property>
+						<property name="fill">False</property>
+						<property name="position">0</property>
+					</packing>
+				</child>
+				<child>
+					<object class="HAL_Button" id="surfaceTable">
+						<property name="label" translatable="yes">Surface Table</property>
+						<property name="visible">True</property>
+						<property name="can-focus">True</property>
+						<property name="receives-default">True</property>
+						<signal name="clicked" handler="surfaceTable" swapped="no"/>
+					</object>
+					<packing>
+						<property name="expand">False</property>
+						<property name="fill">False</property>
+						<property name="position">0</property>
+					</packing>
+				</child>
+			</object>
+			<packing>
+				<property name="expand">False</property>
+				<property name="fill">False</property>
+				<property name="position">6</property>
+			</packing>
+		</child>
       </object>
     </child>
   </object>

@@ -3,6 +3,23 @@ O<vacuum> sub
 
 (print,Current tool: #<_current_tool>, current pocket: #<_current_pocket>)
 
+;	Save stuff to restore
+
+#<saveCoord> = #5220
+#<metric> = #<_metric>
+#<absolute> = #<_absolute>
+#<feed> = #<_feed>
+
+;	Spindle should be empty…
+
+M66 P1 L0																			;	Test to see if a tool is locked in the spindle
+O105 if [[#<_task> GT 0] and #5399 NE 0.0]											;	If there's a tool, return an error
+	(print, Tool in spindle, aborting vacuum)
+	(msg, Tool in spindle, aborting vacuum)
+	O<restore> call [#<metric>] [#<absolute>] [#<feed>]
+	O<vacuum> return [1]
+O105 endif
+
 ;	Stop the Spindle and wait for it to stop
 
 M5
@@ -12,13 +29,6 @@ O200 if [#5399 LT 0.0]																;	If it timed out, return an error
 	(print, Spindle didn't stop)
 	O<lt> return [1]
 O200 endif
-
-;	Save stuff to restore
-
-#<saveCoord> = #5220
-#<metric> = #<_metric>
-#<absolute> = #<_absolute>
-#<feed> = #<_feed>
 
 ;	If there's a tool in the spindle, put it away first
 
@@ -47,6 +57,7 @@ O120 endif
 ; G59.3
 G90																					;	Set absolute motion
 G21																					;	Set metric
+G64 P15																				;	Let the corners round off a bit
 
 ;	Move to start position in upper-left
 
