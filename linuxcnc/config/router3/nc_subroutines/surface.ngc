@@ -1,0 +1,90 @@
+
+%
+O<surface> sub
+
+(print,Param 1: #1, 2: #2)
+
+;	Save stuff to restore
+
+#<saveCoord> = #5220
+#<metric> = #<_metric>
+#<absolute> = #<_absolute>
+#<feed> = #<_feed>
+#<stepover> = 40
+#<yStep> = 2460
+
+G90																					;	Set absolute motion
+G21																					;	Set metric
+G64 P1																				;	Keep the path fairly tight
+
+; Move to start. This assumes G54 has been zeroed in the lower-left corner
+
+G53 G0 Z0
+G0 X0 Y0
+
+M3 S5000
+G1 F5000 Z025
+
+G1 F2000 Z000
+
+F10000
+
+#<x> = 0
+#<y> = 0
+
+O201 while [#<x> lt 1245 - #<stepover>]
+
+	(print, Y pass at x #<x>)
+	G91 G1 Y#<yStep>
+	#<yStep> = [-#<yStep>]
+	
+	(print, stepping over)
+	#<x> = [#<x> + #<stepover>]
+	G90 G1 X#<x>
+
+O201 endwhile
+
+;	Do last pass
+
+(print, last pass)
+G90
+G1 X1244
+G91 G1 Y#<yStep>
+
+;	Lift up and stop spindle
+
+(print, done)
+G90
+G53 G0 Z0
+M5
+
+;	Restore things we changed above
+
+O<restore> call [#<metric>] [#<absolute>] [#<feed>]
+
+O100 if [#<saveCoord> EQ 1]
+	G54
+O100 elseif [#<saveCoord> EQ 2]
+	G55
+O100 elseif [#<saveCoord> EQ 3]
+	G56
+O100 elseif [#<saveCoord> EQ 4]
+	G57
+O100 elseif [#<saveCoord> EQ 5]
+	G58
+O100 elseif [#<saveCoord> EQ 6]
+	G59
+O100 elseif [#<saveCoord> EQ 7]
+	G59.1
+O100 elseif [#<saveCoord> EQ 8]
+	G59.2
+O100 elseif [#<saveCoord> EQ 9]
+	G59.3
+O100 endif
+
+
+
+;	End subroutine
+
+O<surface> endsub [0]
+%
