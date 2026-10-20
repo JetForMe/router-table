@@ -1,0 +1,137 @@
+# XHC WHB04B-4 wireless pendant for router3 (X, Y, Y2, Z, A).
+#
+# Load this AFTER custom.hal in [HAL]. It reuses signals that custom.hal and
+# postgui.hal already define (spindle-speed-scale, spindle-enable, program-idle)
+# instead of linking those pins a second time.
+#
+# Joints: 0=X  1=Y  2=Y2  3=Z  4=A   (from [KINS] trivkins coordinates=XYYZA)
+#
+# Things deliberately NOT connected:
+#   - halui.axis.*.select          : the ShuttleXpress buttons already drive these (custom.hal)
+#   - spindle start/stop/fwd/rev   : ATC spindle; keep M3/M5 interlocks out of reach of a handheld
+#   - spindle speed increase/decrease (S-word stepping), flood, mist, lube
+
+loadusr -W xhc-whb04b-6 -Hsf
+
+# ---------------------------------------------------------------------------
+# Machine and program state
+# ---------------------------------------------------------------------------
+
+net machine.is-on            halui.machine.is-on           whb.halui.machine.is-on
+net pdnt.machine.on          whb.halui.machine.on          halui.machine.on
+net pdnt.machine.off         whb.halui.machine.off         halui.machine.off
+
+# program-idle is already driven by halui in postgui.hal; just add the pendant as a reader
+net program-idle             whb.halui.program.is-idle
+net pdnt.program.is-paused   halui.program.is-paused       whb.halui.program.is-paused
+net pdnt.program.is-running  halui.program.is-running      whb.halui.program.is-running
+net pdnt.program.resume      whb.halui.program.resume      halui.program.resume
+net pdnt.program.pause       whb.halui.program.pause       halui.program.pause
+net pdnt.program.run         whb.halui.program.run         halui.program.run
+net pdnt.program.stop        whb.halui.program.stop        halui.program.stop
+
+# ---------------------------------------------------------------------------
+# Modes
+# ---------------------------------------------------------------------------
+
+net pdnt.mode.auto           whb.halui.mode.auto           halui.mode.auto
+net pdnt.mode.manual         whb.halui.mode.manual         halui.mode.manual
+net pdnt.mode.mdi            whb.halui.mode.mdi            halui.mode.mdi
+net pdnt.mode.joint          whb.halui.mode.joint          halui.mode.joint
+net pdnt.mode.teleop         whb.halui.mode.teleop         halui.mode.teleop
+net pdnt.mode.is-auto        halui.mode.is-auto            whb.halui.mode.is-auto
+net pdnt.mode.is-manual      halui.mode.is-manual          whb.halui.mode.is-manual
+net pdnt.mode.is-mdi         halui.mode.is-mdi             whb.halui.mode.is-mdi
+net pdnt.mode.is-joint       halui.mode.is-joint           whb.halui.mode.is-joint
+net pdnt.mode.is-teleop      halui.mode.is-teleop          whb.halui.mode.is-teleop
+
+# ---------------------------------------------------------------------------
+# Homed state (joint 2 is the Y2 slave and has no pendant axis)
+# ---------------------------------------------------------------------------
+
+net pdnt.x.is-homed          halui.joint.0.is-homed        whb.halui.joint.x.is-homed
+net pdnt.y.is-homed          halui.joint.1.is-homed        whb.halui.joint.y.is-homed
+net pdnt.z.is-homed          halui.joint.3.is-homed        whb.halui.joint.z.is-homed
+net pdnt.a.is-homed          halui.joint.4.is-homed        whb.halui.joint.a.is-homed
+
+# ---------------------------------------------------------------------------
+# Handwheel jogging
+#
+# The pendant now owns axis.*.jog-counts / jog-scale / jog-enable. The ShuttleXpress
+# wheel's connections to those pins are commented out in custom.hal (its spring ring
+# and buttons keep working through halui).
+# ---------------------------------------------------------------------------
+
+net pdnt.x.jog-scale         whb.axis.x.jog-scale          axis.x.jog-scale
+net pdnt.y.jog-scale         whb.axis.y.jog-scale          axis.y.jog-scale
+net pdnt.z.jog-scale         whb.axis.z.jog-scale          axis.z.jog-scale
+net pdnt.a.jog-scale         whb.axis.a.jog-scale          axis.a.jog-scale
+
+net pdnt.x.jog-counts        whb.axis.x.jog-counts         axis.x.jog-counts
+net pdnt.y.jog-counts        whb.axis.y.jog-counts         axis.y.jog-counts
+net pdnt.z.jog-counts        whb.axis.z.jog-counts         axis.z.jog-counts
+net pdnt.a.jog-counts        whb.axis.a.jog-counts         axis.a.jog-counts
+
+net pdnt.x.jog-enable        whb.axis.x.jog-enable         axis.x.jog-enable
+net pdnt.y.jog-enable        whb.axis.y.jog-enable         axis.y.jog-enable
+net pdnt.z.jog-enable        whb.axis.z.jog-enable         axis.z.jog-enable
+net pdnt.a.jog-enable        whb.axis.a.jog-enable         axis.a.jog-enable
+
+net pdnt.x.jog-vel-mode      whb.axis.x.jog-vel-mode       axis.x.jog-vel-mode
+net pdnt.y.jog-vel-mode      whb.axis.y.jog-vel-mode       axis.y.jog-vel-mode
+net pdnt.z.jog-vel-mode      whb.axis.z.jog-vel-mode       axis.z.jog-vel-mode
+net pdnt.a.jog-vel-mode      whb.axis.a.jog-vel-mode       axis.a.jog-vel-mode
+
+# ---------------------------------------------------------------------------
+# Position display on the pendant LCD
+# ---------------------------------------------------------------------------
+
+net pdnt.x.pos-feedback      halui.axis.x.pos-feedback     whb.halui.axis.x.pos-feedback
+net pdnt.y.pos-feedback      halui.axis.y.pos-feedback     whb.halui.axis.y.pos-feedback
+net pdnt.z.pos-feedback      halui.axis.z.pos-feedback     whb.halui.axis.z.pos-feedback
+net pdnt.a.pos-feedback      halui.axis.a.pos-feedback     whb.halui.axis.a.pos-feedback
+
+net pdnt.x.pos-relative      halui.axis.x.pos-relative     whb.halui.axis.x.pos-relative
+net pdnt.y.pos-relative      halui.axis.y.pos-relative     whb.halui.axis.y.pos-relative
+net pdnt.z.pos-relative      halui.axis.z.pos-relative     whb.halui.axis.z.pos-relative
+net pdnt.a.pos-relative      halui.axis.a.pos-relative     whb.halui.axis.a.pos-relative
+
+# ---------------------------------------------------------------------------
+# Buttons
+#
+# Unshifted keys are named buttons; Fn + key is Macro-N. Macro-3, 4, 8 and 10 are
+# reserved inside the driver and left unconnected.
+#
+# MDI commands come from [HALUI] MDI_COMMAND in router3.ini (entry 00 is the first line).
+# ---------------------------------------------------------------------------
+
+net pdnt.button.m-home       whb.button.m-home             halui.home-all          # M-HOME: same as Home All in Axis. Moves the machine.
+net pdnt.button.safe-z       whb.button.safe-z             halui.mdi-command-03    # Safe-Z   -> o<safez> call
+net pdnt.button.w-home       whb.button.w-home             halui.mdi-command-04    # W-HOME   -> o<workhome> call
+net pdnt.button.probe-z      whb.button.probe-z            halui.mdi-command-08    # Probe-Z  -> o<pz> call (measure current tool)
+net pdnt.macro-1             whb.button.macro-1            halui.mdi-command-01    # Fn+Feed+ -> o<tshome> call (move to toolsetter)
+
+# ---------------------------------------------------------------------------
+# Spindle: display and overrides only
+#
+# spindle.0.speed-out-abs and spindle.0.on are already linked in custom.hal, so the
+# pendant reads the existing signals.
+# ---------------------------------------------------------------------------
+
+net spindle-speed-scale      whb.halui.spindle-speed-cmd
+net spindle-enable           whb.halui.spindle.is-on
+
+net pdnt.spindle-override.scale  whb.halui.spindle-override.scale     halui.spindle.0.override.scale
+net pdnt.spindle.override.value  halui.spindle.0.override.value       whb.halui.spindle-override.value
+net pdnt.spindle.override.inc    whb.halui.spindle-override.increase  halui.spindle.0.override.increase
+net pdnt.spindle.override.dec    whb.halui.spindle-override.decrease  halui.spindle.0.override.decrease
+
+# ---------------------------------------------------------------------------
+# Feed override and MPG feed scaling
+# ---------------------------------------------------------------------------
+
+net pdnt.feed-override.scale     whb.halui.feed-override.scale        halui.feed-override.scale
+net pdnt.max-velocity.value      whb.halui.max-velocity.value         halui.max-velocity.value
+net pdnt.feed-override.value     halui.feed-override.value            whb.halui.feed-override.value
+net pdnt.feed-override.inc       whb.halui.feed-override.increase     halui.feed-override.increase
+net pdnt.feed-override.dec       whb.halui.feed-override.decrease     halui.feed-override.decrease

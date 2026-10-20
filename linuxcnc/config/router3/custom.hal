@@ -48,14 +48,14 @@ net select-axis-z		halui.axis.z.select										<=	shuttle.0.button-3
 net select-axis-a		halui.axis.a.select										<=	shuttle.0.button-4
 net sxp.continuousInt	jogWheelToFloat.in										<=	shuttle.0.spring-wheel-s32
 net sxp.continuousF		absContJog.in											<=	jogWheelToFloat.out
-net sxp.absContinuousF	jogCurve.in												<=	absContJog.out	
+net sxp.absContinuousF	jogCurve.in												<=	absContJog.out
 
 net jogSpeed			halui.axis.jog-speed									<= jogCurve.out
 net jogPlus				halui.axis.selected.plus								<= absContJog.is-positive
 net jogMinus			halui.axis.selected.minus								<= absContJog.is-negative
 
 # The ShuttleXpress jog wheel has 10 clicks per revolution
-# 
+#
 # Low-pass filter the jogwheel, and scale it so one click is 1000 counts
 # coming out of the ilowpass.
 #
@@ -71,28 +71,30 @@ net sxp.counts       <= shuttle.0.counts
 net sxp.counts => ilowpass.sxp.in
 
 net sxp.counts-smoothed <= ilowpass.sxp.out
-net sxp.counts-smoothed => axis.x.jog-counts
-net sxp.counts-smoothed => axis.y.jog-counts
-net sxp.counts-smoothed => axis.z.jog-counts
-net sxp.counts-smoothed => axis.a.jog-counts
+# The XHC pendant (xhc-whb04b.hal) owns axis.*.jog-counts, jog-scale and jog-enable.
+# These shuttle connections are disabled so those pins are not linked twice.
+#net sxp.counts-smoothed => axis.x.jog-counts
+#net sxp.counts-smoothed => axis.y.jog-counts
+#net sxp.counts-smoothed => axis.z.jog-counts
+#net sxp.counts-smoothed => axis.a.jog-counts
 
-setp axis.x.jog-scale 0.00001
-setp axis.y.jog-scale 0.00001
-setp axis.z.jog-scale 0.00001
-setp axis.a.jog-scale 0.0001
+#setp axis.x.jog-scale 0.00001
+#setp axis.y.jog-scale 0.00001
+#setp axis.z.jog-scale 0.00001
+#setp axis.a.jog-scale 0.0001
 
-net axis-x-selected		axis.x.jog-enable										<=	halui.axis.x.is-selected
-net axis-y-selected		axis.y.jog-enable										<=	halui.axis.y.is-selected
-net axis-z-selected		axis.z.jog-enable										<=	halui.axis.z.is-selected
-net axis-a-selected		axis.a.jog-enable										<=	halui.axis.a.is-selected
+#net axis-x-selected		axis.x.jog-enable										<=	halui.axis.x.is-selected
+#net axis-y-selected		axis.y.jog-enable										<=	halui.axis.y.is-selected
+#net axis-z-selected		axis.z.jog-enable										<=	halui.axis.z.is-selected
+#net axis-a-selected		axis.a.jog-enable										<=	halui.axis.a.is-selected
 
 # loadrt comp names=compJog
 # addf compJog servo-thread
-# 
+#
 # setp compJog.in0	0
 # net sxp.continuous			=>	compJog.in1
 # net jog-not					<=	compJog.out
-# 
+#
 loadrt not names=notEstop,notZFault
 addf notEstop servo-thread
 addf notZFault servo-thread
@@ -117,7 +119,7 @@ net spindle-collet-open-in-raw						<= hm2_7i76e.0.7i76.0.0.input-05
 net spindle-collet-locked-in-raw					<= hm2_7i76e.0.7i76.0.0.input-06
 net spindle-zero-speed-in							<= hm2_7i76e.0.7i76.0.0.input-23
 net spindle-at-speed-in								<= hm2_7i76e.0.7i76.0.0.input-22
-				
+
 net spindle-open-collet-out							=> hm2_7i76e.0.7i76.0.0.output-06
 net spindle-purge-air-out							=> hm2_7i76e.0.7i76.0.0.output-07
 
@@ -139,11 +141,11 @@ alias pin hm2_7i76e.0.7i76.0.0.output-04			brake-disengage-z
 
 #	Servo fault (HLFB, high-level feedback, high when "position good")
 
-alias pin hm2_7i76e.0.7i76.0.0.input-27-not			servo-fault-in-a 
+alias pin hm2_7i76e.0.7i76.0.0.input-27-not			servo-fault-in-a
 alias pin hm2_7i76e.0.7i76.0.0.input-28-not			servo-fault-in-x
 alias pin hm2_7i76e.0.7i76.0.0.input-29-not			servo-fault-in-y1
 alias pin hm2_7i76e.0.7i76.0.0.input-30-not			servo-fault-in-y2
-alias pin hm2_7i76e.0.7i76.0.0.input-31-not			servo-fault-in-z 
+alias pin hm2_7i76e.0.7i76.0.0.input-31-not			servo-fault-in-z
 
 #
 #	Tool Setter
@@ -276,7 +278,7 @@ net spindle-off spindle.0.inhibit					<= lut5.0.out
 #							&& (program-idle || tool-prepare)
 #							&& (program-open-collet || spindle-button-press-in)
 # lut5.py -n5 'i0 & (i1 | i2) & (i3 | i4)'
-#							
+#
 #
 #
 #	Shit, this doesn't work. If you command m64 p2 while the spindle is running, then stop it, the tool is released.
@@ -307,10 +309,10 @@ net spindle-open-collet-out							<= collet.out
 
 # loadrt classicladder_rt
 # addf classicladder.0.refresh servo-thread
-# 
+#
 # loadusr classicladder ladder.clp
-# 
-# 
+#
+#
 # net temp-ok										=> classicladder.0.in-00
 # net collet-open									=> classicladder.0.in-01
 # net collet-locked									=> classicladder.0.in-02
