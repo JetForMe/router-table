@@ -2,6 +2,19 @@
 
 Bits and pieces (mostly LinuxCNC config) describing my router table.
 
+### Components
+
+| Component | Desc |
+| --------- | ---- |
+| Table     | [AvidCNC 4x8](https://www.avidcnc.com/pro4896-4-x-8-cnc-router-machine-p-1337.html) router, custom-ordered 4x9 (to make room for a rack-style tool changer). Only the mechanical components and limit switches from them, not their stepper motors, drives, or spindle. |
+| Rotary Axis | [AvidCNC rotary axis](https://www.avidcnc.com/avid-cnc-rotary-axis-p-724.html) (rotary axis) |
+| Spindle   | [HSD ES330](https://www.hsdmechatronics.com/en/products/es330/) 4 kW, 24 kRPM, ATC |
+| VFD | Delta VFD-MS300 series, [VFD25AMS23ANSHA](https://deltaacdrives.com/delta-ms300-vfd25ams23ansha/)
+| Servos    | 4x [CPM-SDSK-3411P-ELS](https://teknic.com/model-info/CPM-SDSK-3411P-ELS/) (linear axes), 1x [CPM-SDSK-3421S-RLS](https://teknic.com/model-info/CPM-SDSK-3421S-RLS/) |
+| Power & Cables | All from Teknic, details to come |
+| Z-axis Brake | Originally MPC034-24-500, but the distributor’s page for that no longer exists. Teknic offers a [similar one](https://teknic.com/products/spring-applied-power-off-brakes/NEMA-34-brake/) |
+| Interface | [Mesa 7176e](http://store.mesanet.com/index.php?route=product/product&product_id=290) |
+
 ## Notes
 
 ### Fan and Z-Brake Relays
@@ -51,4 +64,4 @@ $ sudo ifup enp5s0
 
 # Miscellanea
 
-[Etekcity Outdoor Smart Plug](https://www.etekcity.com/product/100344) uses an [ESP-01e](https://docs.ai-thinker.com/_media/esp8266/docs/esp-01e_product_specification_en.pdf) Wi-Fi controller and a [HLW8012](https://tinkerman.cat/post/hlw8012-ic-new-sonoff-pow) ([ESPHome](https://esphome.io/components/sensor/hlw8012.html)) with shunt resistor to measure power.
+[Etekcity Outdoor Smart Plug](https://etekcity.com/products/smart-outdoor-wifi-outlet-eso15-tb) uses an [ESP-01e](https://docs.ai-thinker.com/_media/esp8266/docs/esp-01e_product_specification_en.pdf) Wi-Fi controller and a [HLW8012](https://tinkerman.cat/post/hlw8012-ic-new-sonoff-pow) ([ESPHome](https://esphome.io/components/sensor/hlw8012.html)) with shunt resistor to measure power.
