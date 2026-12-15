@@ -1,11 +1,12 @@
 ; Move over toolsetter
-; call as 'O<probeZ> call 
+; call as 'O<probeZ> call
 ;
 O<tshome> sub
 
-G21			;	Restore proper value
-G53 G0 Z-1
-G53 G0 X#<_ini[toolsetter]x> Y#<_ini[toolsetter]y>
+G90			;	Set absolute distance mode
+G21			;	Set mm units
+G53 G0 Z-1		;	Move to machine coordinate Z -1 (near top)
+G53 G0 X#<_ini[toolsetter]x> Y#<_ini[toolsetter]y>	;	Move to toolsetter coordinates
 
 O<tshome> endsub
 m2
