@@ -11,7 +11,7 @@
 #   - spindle start/stop/fwd/rev   : ATC spindle; keep M3/M5 interlocks out of reach of a handheld
 #   - spindle speed increase/decrease (S-word stepping), flood, mist, lube
 
-loadusr -W xhc-whb04b-6 -Hsf
+loadusr -W xhc-whb04b-6 -Hs
 
 # ---------------------------------------------------------------------------
 # Machine and program state
@@ -81,6 +81,11 @@ net pdnt.x.jog-vel-mode      whb.axis.x.jog-vel-mode       axis.x.jog-vel-mode
 net pdnt.y.jog-vel-mode      whb.axis.y.jog-vel-mode       axis.y.jog-vel-mode
 net pdnt.z.jog-vel-mode      whb.axis.z.jog-vel-mode       axis.z.jog-vel-mode
 net pdnt.a.jog-vel-mode      whb.axis.a.jog-vel-mode       axis.a.jog-vel-mode
+
+setp axis.x.jog-accel-fraction 0.5
+setp axis.y.jog-accel-fraction 0.5
+setp axis.z.jog-accel-fraction 0.5
+setp axis.a.jog-accel-fraction 0.5
 
 # ---------------------------------------------------------------------------
 # Position display on the pendant LCD
