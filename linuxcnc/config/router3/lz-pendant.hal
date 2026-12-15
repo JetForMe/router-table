@@ -1,0 +1,75 @@
+# LZ wireless pendant for router3 (X, Y, Y2, Z, A).
+#
+# Load this in place of xhc-whb04b.hal, not together with it: both drive the
+# axis.*.jog-* pins. Load it after custom.hal.
+#
+# Only the axis.* pins are connected, so the wheel works once the machine is homed.
+# Don't connect the joint.* pins: Y has two motors, and jogging one would rack the gantry.
+
+loadusr -W /home/rmann/Pendant/pendant/pendant
+
+# ---------------------------------------------------------------------------
+# Handwheel jogging
+# ---------------------------------------------------------------------------
+
+net lzp-x-counts		pendant.axis.x.jog-counts		=> axis.x.jog-counts
+net lzp-y-counts		pendant.axis.y.jog-counts		=> axis.y.jog-counts
+net lzp-z-counts		pendant.axis.z.jog-counts		=> axis.z.jog-counts
+net lzp-a-counts		pendant.axis.a.jog-counts		=> axis.a.jog-counts
+
+net lzp-x-enable		pendant.axis.x.jog-enable		=> axis.x.jog-enable
+net lzp-y-enable		pendant.axis.y.jog-enable		=> axis.y.jog-enable
+net lzp-z-enable		pendant.axis.z.jog-enable		=> axis.z.jog-enable
+net lzp-a-enable		pendant.axis.a.jog-enable		=> axis.a.jog-enable
+
+# The pendant chooses the distance per click, and whether to stop when the wheel does.
+
+net lzp-x-scale			pendant.axis.x.jog-scale		=> axis.x.jog-scale
+net lzp-y-scale			pendant.axis.y.jog-scale		=> axis.y.jog-scale
+net lzp-z-scale			pendant.axis.z.jog-scale		=> axis.z.jog-scale
+net lzp-a-scale			pendant.axis.a.jog-scale		=> axis.a.jog-scale
+net lzp-vel-mode		pendant.jog-vel-mode			=> axis.x.jog-vel-mode axis.y.jog-vel-mode axis.z.jog-vel-mode axis.a.jog-vel-mode
+
+# Step mode holds clicks until the axis can use them. It needs to know how fast the axes
+# accelerate, and to drop the clicks when jogging isn't possible, as in a program.
+
+net lzp-teleop			halui.mode.is-teleop			=> pendant.jogging-allowed
+net lzp-accel-fraction	pendant.jog-accel-fraction axis.x.jog-accel-fraction axis.y.jog-accel-fraction axis.z.jog-accel-fraction axis.a.jog-accel-fraction
+sets lzp-accel-fraction	0.5
+setp pendant.axis.x.max-accel [AXIS_X]MAX_ACCELERATION
+setp pendant.axis.y.max-accel [AXIS_Y]MAX_ACCELERATION
+setp pendant.axis.z.max-accel [AXIS_Z]MAX_ACCELERATION
+setp pendant.axis.a.max-accel [AXIS_A]MAX_ACCELERATION
+
+# Step mode needs these to tell how far behind the handwheel an axis is.
+
+net lzp-x-pos-cmd		axis.x.pos-cmd					=> pendant.axis.x.pos-cmd
+net lzp-y-pos-cmd		axis.y.pos-cmd					=> pendant.axis.y.pos-cmd
+net lzp-z-pos-cmd		axis.z.pos-cmd					=> pendant.axis.z.pos-cmd
+net lzp-a-pos-cmd		axis.a.pos-cmd					=> pendant.axis.a.pos-cmd
+
+# ---------------------------------------------------------------------------
+# The pendant's screen: positions in work coordinates, machine state and tool
+# ---------------------------------------------------------------------------
+
+net lzp-units			halui.machine.units-per-mm		=> pendant.units-per-mm
+net lzp-x-position		halui.axis.x.pos-relative		=> pendant.axis.x.position
+net lzp-y-position		halui.axis.y.pos-relative		=> pendant.axis.y.position
+net lzp-z-position		halui.axis.z.pos-relative		=> pendant.axis.z.position
+net lzp-a-position		halui.axis.a.pos-relative		=> pendant.axis.a.position
+
+# postgui.hal connects halui.estop.is-activated to this signal. Only read it here.
+
+net estop-active		pendant.estop-active
+net lzp-machine-on		halui.machine.is-on				=> pendant.machine-on
+net lzp-tool			halui.tool.number				=> pendant.tool.number
+net lzp-tool-offset		motion.tooloffset.z				=> pendant.tool.length-offset
+
+# ---------------------------------------------------------------------------
+# Encoder 1 changes the maximum velocity, the same one as the slider in AXIS
+# ---------------------------------------------------------------------------
+
+setp pendant.max-velocity.limit [TRAJ]MAX_LINEAR_VELOCITY
+net lzp-max-vel-scale	pendant.max-velocity.scale		=> halui.max-velocity.scale
+net lzp-max-vel-counts	pendant.max-velocity.counts		=> halui.max-velocity.counts
+net lzp-max-vel			halui.max-velocity.value		=> pendant.max-velocity.value
